@@ -1,0 +1,17 @@
+// Write-through local snapshots survive closing a page before the SQLite save
+// completes. Revisions prevent another tab's confirmed state being overwritten.
+export function createWorkspaceState({owner,storage=localStorage,request=fetch,onError=()=>{}}){
+ const revisions=new Map(),pending=new Map(),timers=new Map(),cache=new Map();
+ const localKey=key=>'eve-commander-state:'+owner+':'+encodeURIComponent(key);
+ async function api(key,body){const url='/api/workspace?'+new URLSearchParams({key,owner}),r=await request(url,body?{method:'POST',headers:{'Content-Type':'application/json','X-Courier-Request':'1'},body:JSON.stringify({...body,key,owner})}:{}),value=await r.json();if(!r.ok)throw Object.assign(Error(value.error||'工作区保存失败'),{status:r.status});return value;}
+ function localRead(key){try{const s=storage.getItem(localKey(key));return s?JSON.parse(s):null;}catch{return null;}}
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ function acknowledge(key,local,revision){revisions.set(key,revision);const latest=cache.get(key);if(!latest||latest===local)localWrite(key,{...local,revision,dirty:false});else localWrite(key,{...latest,revision});}
+ function localWrite(key,value){cache.set(key,value);try{storage.setItem(localKey(key),JSON.stringify(value));}catch{onError('浏览器快照无法保存，正在尝试写入 SQLite；关闭前请等待保存完成。');}}
+ async function read(key){const local=cache.get(key)||localRead(key);try{const remote=await api(key);revisions.set(key,remote.revision);if(local?.dirty){if(local.revision!==remote.revision){if(!same(local.state,remote.state))storage.setItem(localKey(key)+':recovery:'+local.revision+':'+Date.now(),JSON.stringify(local));const saved={state:remote.state,revision:remote.revision,dirty:false};localWrite(key,saved);return remote.state?structuredClone(remote.state):null;}localWrite(key,local);void flush(key).catch(()=>{});return structuredClone(local.state);}if(remote.state){const saved={state:remote.state,revision:remote.revision,dirty:false};localWrite(key,saved);return structuredClone(remote.state);}if(local?.state)return structuredClone(local.state);return null;}catch(e){onError('SQLite 暂不可用，恢复本机快照：'+e.message);if(local)revisions.set(key,local.revision||0);return local?.state?structuredClone(local.state):null;}}
+ async function flush(key){clearTimeout(timers.get(key));if(pending.has(key))return pending.get(key);const local=cache.get(key)||localRead(key);if(!local?.dirty)return;
+  const work=(async()=>{try{const value=await api(key,{state:local.state,revision:local.revision});acknowledge(key,local,value.revision);}catch(e){if(e.status===409){try{const remote=await api(key);if(same(remote.state,local.state)){acknowledge(key,local,remote.revision);return;}}catch{}}onError(e.status===409?'分组保存冲突：本机快照已保留，未覆盖其他页面记录。':'工作区尚未写入 SQLite：'+e.message);throw e;}})();pending.set(key,work);try{await work;}finally{pending.delete(key);}const next=cache.get(key);if(next?.dirty&&next!==local)return flush(key);
+ }
+ function save(key,state){const existing=cache.get(key)||localRead(key);if(existing&&same(existing.state,state)){if(!existing.dirty)revisions.set(key,existing.revision);return;}localWrite(key,{state:structuredClone(state),revision:revisions.get(key)??existing?.revision??0,dirty:true});clearTimeout(timers.get(key));timers.set(key,setTimeout(()=>void flush(key).catch(()=>{}),180));}
+ return {read,save,flush,flushAll:()=>Promise.allSettled([...cache.keys()].map(flush))};
+}

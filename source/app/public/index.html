@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星际货运 · EVE Freight Commander</title><link rel="stylesheet" href="/commander.css"><link rel="icon" href="/assets/app-icon.ico"><link rel="apple-touch-icon" href="/assets/app-icon.png"><meta name="theme-color" content="#f3f5fa"></head>
+<body data-view="dashboard">
+<aside class="side" aria-label="主导航">
+ <a class="side-brand" href="/#dashboard"><img src="/assets/app-icon.png" alt="星际货运"><div><b>星际货运</b><small>EVE Freight Commander</small></div></a>
+ <nav class="side-nav">
+  <a href="/#dashboard" data-nav="dashboard"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>运输总览<small>Dashboard</small></span></a>
+  <a href="/#routes" data-nav="routes"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><span>路线汇总<small>Route Summary</small></span></a>
+  <a href="/#local-check" data-nav="local-check"><svg viewBox="0 0 24 24"><path d="M9 5H4v14h16V5h-5m-7 7 3 3 5-6"/></svg><span>本地名单核对<small>Local Standings</small></span></a>
+ <a href="/#planner" data-nav="planner"><svg viewBox="0 0 24 24"><path d="M5 5v14h14M7 15l5-6 4 4 4-7"/><circle cx="7" cy="15" r="1.5"/><circle cx="16" cy="13" r="1.5"/></svg><span>航线管理<small>Route Planner</small></span></a>
+  <a href="/#customers" data-nav="customers"><svg viewBox="0 0 24 24"><path d="M5 19V9m7 10V5m7 14v-7"/></svg><span>客户统计<small>Customer Totals</small></span></a>
+ <a href="/#characters" data-nav="characters"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>角色管理<small>Character Management</small></span></a>
+ <a href="/#contracts" data-nav="contracts"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg><span>合同管理<small>Contracts</small></span></a>
+ <a href="/#fleet" data-nav="fleet"><svg viewBox="0 0 24 24"><path d="M12 3.5 4 7.5v9l8 4 8-4v-9z"/><path d="m4 7.5 8 4 8-4M12 11.5v9"/></svg><span>多船装箱<small>Fleet Optimizer</small></span></a>
+  <a href="/me" data-nav="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>我的运输<small>My Deliveries</small></span></a>
+  <a href="/#esi" data-nav="esi"><svg viewBox="0 0 24 24"><path d="M12 3.5 5 6.5v5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9v-5z"/><path d="m9 12 2 2 4-4"/></svg><span>ESI 授权管理<small>ESI Connections</small></span></a>
+  <a href="/#settings" data-nav="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span>设置<small>Settings</small></span></a>
+ </nav>
+ <a class="side-user" href="/#esi" id="sideUser"><img id="sideAvatar" src="/assets/app-icon.png" alt=""><div><b id="sideName">未登录</b><small id="sideMeta">离线规划可用</small></div><span class="chev">›</span></a>
+ <button type="button" class="ghost" id="esiQuotaOpen">ESI 额度</button>
+ <div class="side-version">EVE Freight Commander v2.0</div>
+</aside>
+
+<main class="main">
+
+<!-- ============ 运输总览 ============ -->
+<section class="view" data-view="dashboard">
+ <header class="page-head">
+  <div><div class="page-title"><h1>运输总览</h1><span class="en">EVE Freight Commander</span></div><p class="page-desc">掌握宇宙中的运输机会，让每一次跳跃都更有价值。</p></div>
+  <div class="page-actions">
+   <span class="sync-state stale" id="syncState"><span class="dot"></span><span id="syncText">尚未同步</span></span>
+   <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="topSearch" placeholder="搜索合同、星系、站点…" aria-label="搜索合同、星系、站点"></label>
+   <button class="icon-btn" id="bell" type="button" title="24 小时内到期的合同"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="count" id="bellCount" hidden>0</span></button>
+   <button class="icon-btn" id="topDemo" type="button" title="载入示例合同（非真实数据）"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12h6M12 9v6"/></svg></button>
+   <button id="topSync" type="button"><svg viewBox="0 0 24 24" class="i"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>立即同步 ESI</button>
+  </div>
+ </header>
+ <div class="kpis" id="dashKpis"></div>
+ <div class="kpis kpis-month" id="dashMonth"></div>
+ <div class="grid">
+  <section class="card span-5"><div class="card-head"><h2>热门运输路线</h2><a class="more" href="/#routes">查看全部 →</a></div><div class="table-wrap"><table class="tbl-compact"><thead><tr><th>#</th><th>出发地</th><th>目的地</th><th class="r">合同数</th><th class="r">总奖励 (ISK)</th><th class="r">总体积 (m³)</th><th class="r">Reward / m³</th><th></th></tr></thead><tbody id="dashRoutes"></tbody></table></div></section>
+  <section class="card span-4"><div class="card-head"><h2>奖励趋势分析 <small>本人完成奖励</small></h2><div class="chart-tabs" id="trendTabs"><button type="button" data-days="7">7天</button><button type="button" data-days="30" class="on">30天</button><button type="button" data-days="90">90天</button></div></div><div class="chart" id="dashTrend"></div><div class="legend"><span><i></i>奖励 (ISK)</span><span><i class="g"></i>合同数量</span></div></section>
+  <section class="card span-3"><div class="card-head"><h2>ESI 连接状态</h2><a class="more" href="/#esi">管理 →</a></div><div class="esi-list" id="dashEsi"></div></section>
+  <section class="card span-5"><div class="card-head"><h2>最新合同</h2><a class="more" href="/#contracts">查看全部 →</a></div><div class="table-wrap"><table class="tbl-compact"><thead><tr><th>合同 ID</th><th>出发地</th><th></th><th>目的地</th><th class="r">体积 (m³)</th><th class="r">奖励 (ISK)</th><th>状态</th><th>发布日期</th></tr></thead><tbody id="dashLatest"></tbody></table></div></section>
+  <section class="card span-4" id="expiringCard"><div class="card-head"><h2>即将到期合同</h2><a class="more" href="/#contracts">查看全部 →</a></div><div class="table-wrap"><table class="tbl-compact"><thead><tr><th>合同 ID</th><th>目的地</th><th>剩余时间</th><th class="r">奖励 (ISK)</th></tr></thead><tbody id="dashExpiring"></tbody></table></div></section>
+  <section class="card span-3"><div class="card-head"><h2>钱包余额</h2><a class="more" href="/me">我的运输 →</a></div><div id="dashWallet" class="wallet-card"></div></section>
+ </div>
+</section>
+
+<!-- ============ 路线汇总 ============ -->
+<section class="view" data-view="routes">
+ <header class="page-head"><div><div class="page-title"><h1>路线汇总</h1><span class="en">Route Summary</span></div><p class="page-desc" data-route-description></p><p class="page-desc" id="routeRefreshInfo" role="status">尚未刷新 ESI</p></div><div class="page-actions"><button class="ghost" data-clear-route type="button">清除路线选择</button><button id="routeRefresh" type="button"><svg viewBox="0 0 24 24" class="i"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>刷新数据</button></div></header>
+ <section class="card">
+  <div class="filterbar">
+   <div class="field">出发地<details class="route-picker"><summary><span data-picker-title="origin">全部星系</span></summary><div data-picker="origin"></div></details></div>
+   <div class="field">目的地<details class="route-picker"><summary><span data-picker-title="destination">全部星系</span></summary><div data-picker="destination"></div></details></div>
+   <label class="field">统计层级<select id="routeGroup"><option value="station">站点 / 建筑</option><option value="system" selected>星系</option><option value="region">区域</option></select></label>
+   <label class="field grow">搜索<span class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="routeSearch" placeholder="搜索星系、站点或路线…"></span></label>
+   <label class="field">最小合同数<input id="routeMinCount" type="number" min="1" value="1"></label>
+   <label class="field">每页<select id="routeSize"><option value="10">10 条</option><option value="20" selected>20 条</option><option value="50">50 条</option><option value="100">100 条</option></select></label>
+   <label class="inline"><input id="routePackable" type="checkbox" class="switch" checked>仅显示可装箱</label>
+  </div>
+  <p class="muted">与运输总览的热门路线共用可用合同；本页可独立筛选；首行为搜索结果合计。奖励 / m³ = 总奖励 ÷ 总体积；最长等待与最早发布来自 date_issued（北京时间）。“可装箱”指出发与目的星系均已解析。</p>
+  <div class="table-wrap"><table class="routes-table"><thead><tr><th>出发地 → 目的地</th><th class="r">合同数</th><th class="r">总奖励 (ISK)</th><th class="r">总体积 (m³)</th><th class="r">总押金 (ISK)</th><th class="r">奖励 / m³</th><th>最长等待</th><th>最早发布时间</th><th>操作</th></tr></thead><tbody id="routeRows"></tbody></table></div>
+  <div class="pager"><span id="routePage" class="muted"></span><div class="pages"><button id="routePrev" class="ghost sm" type="button">‹ 上一页</button><button id="routeNext" class="ghost sm" type="button">下一页 ›</button></div></div>
+ </section>
+</section>
+
+<!-- ============ 合同管理 ============ -->
+<section class="view" data-view="contracts">
+ <header class="page-head"><div><div class="page-title"><h1>合同管理</h1><span class="en">Contracts</span></div><p class="page-desc">读取 ESI 快递合同或导入数据，筛选并勾选参与统计与装箱的合同。</p></div><div class="page-actions"><button id="demo" class="ghost" type="button">载入示例</button><button id="importToggle" class="ghost" type="button">粘贴 / 导入</button><button id="export" class="ghost" type="button">导出勾选合同</button><button id="sync" type="button"><svg viewBox="0 0 24 24" class="i"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>刷新合同（ESI）</button></div></header>
+ <div id="stats" class="stats"></div>
+ <section class="card">
+  <div class="card-head"><h2>合同来源</h2><span id="corpIdentity">目标军团：Imperial Transcontinental Logistics · 读取后核对实际军团名称</span></div>
+  <div class="toolbar">
+   <label>读取范围<select id="source"><option value="character">角色合同</option><option value="corporation" selected>军团快递（默认）</option><option value="public">区域公开合同（无需登录）</option></select></label>
+   <label id="publicRegionBox" hidden>公开合同区域 ID<input id="region" type="number" value="10000002" min="10000000" max="19999999"></label>
+   <label class="inline"><input id="autoRefresh" type="checkbox" class="switch" checked>自动检查（30 秒）</label>
+   <span id="autoInfo" class="muted">登录后自动更新</span><span id="refreshInfo" class="muted">尚未刷新</span><span id="locationProgress" class="muted" role="status"></span>
+  </div>
+  <div id="importBox" hidden><p class="muted">支持 JSON、CSV、制表符表格。表头：合同ID、发货地、目的地、出发星系、目的星系、体积、奖励、押金、状态、到期时间。奖励/押金支持 25m、1.2b；体积使用 m³ 数字。到期时间建议 ISO 格式并带时区。</p><textarea id="paste" rows="6" placeholder="合同ID,发货地,目的地,星系,体积,奖励,押金,状态&#10;1,HY-RWO,UALX-3,HY-RWO,180000,90m,1.5b,outstanding"></textarea><div class="toolbar"><input id="file" type="file" accept=".json,.csv,.tsv,.txt"><button id="import" type="button">导入并替换列表</button></div></div>
+  <details><summary>ESI 能读取哪些合同？</summary><div class="scope"><p><b>角色：</b>GET /characters/{character_id}/contracts，权限 esi-contracts.read_character_contracts.v1。只返回角色为发布者、接受者或被指定人的合同；最近 30 天合同，以及仍 in_progress 的合同。</p><p><b>军团：</b>GET /corporations/{corporation_id}/contracts，权限 esi-contracts.read_corporation_contracts.v1。范围同上但主体为军团；授权不保证角色有访问权，403 会显示读取失败。</p><p><b>公开：</b>GET /contracts/public/{region_id}，无需授权，按区域读取全部分页，只保留 courier。角色授权不会自动返回所有公开合同。</p><p><b>无法完整读取：</b>没有“全部可接受快递合同”或联盟合同列表接口。私人合同、军团/联盟可见合同可能不在返回范围内，须导入。建筑名称需要 esi-universe.read_structures.v1 和实际访问权，无权限时保留地点 ID。</p><p>“候选”仅按状态、指定对象和到期时间判断，不代表客户端一定可接受；停靠权限、游戏限制、缓存或其他人的操作仍会影响。接受合同请在游戏内操作。合同通常缓存约 5 分钟；缓存未到期时不会重复向 ESI 请求。遇到 429 请按提示稍后重试。</p><p>运输中显示交付截止（接受时间 + days_to_complete），其他合同显示接受到期时间。手动导入合同的归属、状态与可接受性由用户核对。</p><a href="https://developers.eveonline.com/api-explorer" target="_blank" rel="noreferrer">官方 API Explorer ↗</a> · <a href="https://developers.eveonline.com/docs/services/sso/" target="_blank" rel="noreferrer">官方 SSO 文档 ↗</a></div></details>
+ </section>
+ <section class="card">
+  <div class="card-head"><h2>合同列表</h2><span id="count" class="muted">0 份合同</span></div>
+  <div class="toolbar">
+   <label>状态范围<select id="category"><option value="corpOutstanding" selected>军团全部未接受快递</option><option value="active">候选 + 自身运输中</option><option value="candidate">未接受候选</option><option value="accepted">自身已接受 / 导入运输中</option><option value="all">全部状态</option></select></label>
+   <label>出发区域<select id="regionFilter"><option value="">全部区域</option></select></label>
+   <label>出发星系<select id="origin"><option value="">全部星系</option></select></label>
+   <label>搜索出发星系<input id="systemQuery" placeholder="输入英文名称，如 C-J" autocomplete="off"></label>
+   <label>合同关键词<input id="search" placeholder="合同 ID / 发货地 / 目的地"></label>
+   <button id="clearSystem" class="ghost" type="button">清除星系筛选</button>
+  </div>
+  <span id="systemHints" class="system-hints"></span>
+  <div class="toolbar"><label class="inline"><input id="includeRelated" type="checkbox">包含军团关联的公开 / 对外合同</label><label class="inline"><input type="checkbox" id="expired">包含到期 / 逾期合同</label></div>
+  <div id="regionSummary" class="capacities"></div>
+  <div class="table-wrap"><table><thead><tr><th><input id="all" type="checkbox" aria-label="全选筛选合同"></th><th>合同 / 状态</th><th>发货地 → 目的地</th><th class="r">体积 m³</th><th class="r">奖励 ISK</th><th class="r">押金 ISK</th><th class="r">奖励 / m³</th><th>到期 / 交付截止</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <details><summary>这些数字是什么意思？</summary><p>m³ 是货物体积；金额后的 m 是百万 ISK，b 是十亿 ISK。奖励是完成合同所得，押金是接受合同时需提供的担保。奖励 / m³ 是单位空间收益。区域 ID 是 ESI 查询编号，例如 10000002 代表 The Forge（伏尔戈），只在单独读取公开区域合同时需要填写。统计仅计算筛选后勾选的合同；已到期候选及逾期运输合同默认排除。</p></details>
+ </section>
+</section>
+
+<!-- ============ 多船装箱 / 剩余船队 ============ -->
+<section class="view" data-view="fleet">
+ <section id="ship-planner">
+  <header class="page-head"><div><div class="page-title"><h1>多船装箱优化</h1><span class="en">Fleet Optimizer</span></div><p class="page-desc">OR-Tools CP-SAT 船队整体优化：先最高总奖励，再最高总体积，再逐船集中装载（整份合同 · 不拆单）。<span id="lockInfo" class="muted">生成方案后可锁定再接单</span></p></div><div class="page-actions"><button class="ghost" data-clear-route type="button">清除路线选择</button><button id="drawerToggle" class="ghost" type="button" aria-controls="contractDrawer" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg>合同列表 <span id="drawerCount" class="badge">0</span></button><button id="lockPlan" class="ghost" type="button" disabled>锁定当前方案</button><button type="button" class="ghost" id="pickupRegister" hidden>登记接单结果</button><button id="optimize" type="button"><svg viewBox="0 0 24 24" class="i"><path d="M7 5v14l11-7z"/></svg>开始装箱优化</button></div></header>
+  <section class="card fleet-filters">
+   <div class="ff-row">
+    <div class="field">出发星系<details class="route-picker"><summary><span data-picker-title="origin">全部星系</span></summary><div data-picker="origin"></div></details></div>
+    <div class="field">目的星系<details class="route-picker"><summary><span data-picker-title="destination">全部星系</span></summary><div data-picker="destination"></div></details></div>
+    <label class="field">船只数量<input id="shipCount" type="number" min="1" max="10" value="3"></label>
+    <label class="field">每船容量 (m³)<input id="capAll" type="number" min="0" step="0.01" value="350703" title="统一设置所有船只的剩余容量；逐船设置见 Advanced Settings"></label>
+    <div class="field budget-field">押金预算 (ISK)<span class="budget"><input id="budgetEnabled" type="checkbox" aria-label="限制船队总押金"><input id="budgetValue" type="text" placeholder="不限 · 例如 150b" inputmode="decimal"><button id="budgetWallet" type="button" class="ghost sm" title="填入当前角色的钱包余额">钱包余额</button></span><span class="budget-chips" role="group" aria-label="押金预算快捷金额"><button type="button" data-budget="100m">100m</button><button type="button" data-budget="1b">1b</button><button type="button" data-budget="10b">10b</button><button type="button" data-budget="100b">100b</button><button type="button" data-budget="1t">1t</button></span><small id="budgetWalletInfo" class="muted"></small></div>
+    <label class="field">搜索强度<select id="searchEffort"><option value="fast">快速 · 最多 4 秒</option><option value="deep">深入 · 最多 30 秒</option><option value="deep45">深入 · 最多 45 秒</option><option value="deep60">深入 · 最多 60 秒</option></select></label>
+    <label class="inline ff-switch"><input id="group" type="checkbox" class="switch">每船只装同一出发星系</label><label class="inline ff-switch"><input id="groupRegion" type="checkbox" class="switch">每船只装同一出发片区</label>
+    <label class="inline ff-switch" title="关：最佳奖励（先总奖励最高）；开：最佳装箱（先把船装得最满，再取奖励最高）"><input id="volumeFirst" type="checkbox" class="switch">最佳装箱 · 先装满</label>
+    <label hidden>旧版优先星系<select id="priority" disabled><option value="">无 · 总奖励优先</option></select></label>
+   </div>
+   <details class="advanced" id="fleetAdvanced"><summary>逐船设置 <span id="capSummary" class="muted"></span></summary>
+    <div class="adv-body"><p class="muted">填写每艘船本次实际剩余空间（可为 0）。修改“每船容量”会把所有船统一为该值。</p><div id="capacities" class="capacities"></div><label class="inline"><input id="expandDetails" type="checkbox">默认展开所有船的合同明细</label></div>
+   </details>
+   <p class="muted ff-route" data-route-description></p>
+  </section>
+  <div id="planKpis"></div>
+  <section class="card plan-card"><div class="plan-card-head"><div class="plan-title" id="planTitle">船只装载方案</div></div><div id="goalHint" class="goal-hint" hidden></div><div id="plan"></div></section>
+ </section>
+ <aside class="drawer" id="contractDrawer" aria-label="合同列表" aria-hidden="true">
+  <div class="drawer-head"><h2>合同列表 <small id="fleetCount"></small></h2><button id="drawerClose" class="icon-btn" type="button" aria-label="关闭合同列表">✕</button></div>
+  <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fleetSearch" placeholder="搜索合同 ID、星系、奖励…"></label>
+  <div class="table-wrap drawer-table"><table class="tbl-compact"><thead><tr><th><input id="fleetAll" type="checkbox" aria-label="全选"></th><th>ID / 路线</th><th class="r">体积 (m³)</th><th class="r">奖励 (ISK)</th><th class="r">押金 (ISK)</th><th>状态</th></tr></thead><tbody id="fleetRows"></tbody></table></div>
+  <p class="muted">勾选与「合同管理」同步，只有勾选的合同参与装箱。更多筛选（区域、状态、关键词）请在合同管理中设置。</p>
+ </aside>
+</section>
+
+<!-- ============ ESI 授权管理 ============ -->
+
+<section class="view" data-view="planner" id="routePlanner">
+ <div class="page-head"><div><h1>航线管理 <small>Route Planner</small></h1><p>管理常用运输航线，按 ESI 检测沿途星系的 NPC 萨沙入侵。</p></div><a class="rp-popout" href="/?popout=planner#planner" target="eve-route-planner">↗ 弹出窗口</a><button id="rpCheck">⟳ 立即检查</button></div>
+ <p id="rpNotice" class="muted" role="status"></p>
+ <div id="rpNavigation" class="rp-navigation-grid"><section class="card rp-navigation-roles">
+   <div class="card-head"><h2>运输角色</h2><a href="/#esi">前往 ESI 授权管理</a></div>
+   <details><summary>管理角色分组</summary><p class="muted">点击头像单选，按住 Ctrl 点击多选。拖到航线上分配。</p>
+   <input id="rpGroupName" maxlength="60" placeholder="分组名称" aria-label="分组名称"><div id="rpRoleGroups" class="toolbar"></div></details><div id="rpCharacterList"></div>
+
+
+ </section>
+ <section class="card rp-navigation-routes"><div class="card-head"><h2>航线管理</h2><div class="rp-toolbar"><select id="rpRoutes" hidden aria-label="当前航线"></select><div><button class="ghost" id="rpNew">＋ 新建航线</button><button class="ghost" id="rpEdit">编辑航线</button><button class="ghost" id="rpClone">复制航线</button><button class="ghost" id="rpArchive">归档航线</button></div></div></div><div class="rp-pane-tab">航线库</div><div class="rp-table-filters"><input id="rpLibrarySearch" type="search" aria-label="搜索航线" placeholder="搜索航线（如 Jita、C-J6MT）"><select id="rpDirectionFilter" aria-label="方向"></select><select id="rpRiskFilter" aria-label="入侵状态"><option value="">全部状态</option><option value="clear">未检测到</option><option value="danger">入侵</option><option value="unknown">未知</option></select></div><div id="rpRouteTargets" hidden></div><details class="advanced"><summary>已归档航线（可恢复）</summary><div id="rpArchived"></div></details><div id="rpLibrary"></div></section>
+ <div class="rp-layout"><section class="card"><div class="card-head"><div><h2 class="rp-pane-tab">节点信息</h2><small id="rpIncursionTime" class="muted"></small></div><div><button class="ghost sm" id="rpNodeCheck">重新检查入侵状态</button><button id="rpAddNode">＋ 添加节点</button></div></div><p id="rpSaveStatus" class="muted" role="status"></p><p id="rpSummary" class="muted" role="status"></p><div id="rpNodes"></div></section></div>
+ <div class="rp-pushbar"><b class="rp-push-title"><i aria-hidden="true">◀</i> 航线推送</b><span id="rpPushSelection"></span><div id="rpRoleDetails" hidden></div><div class="rp-push-actions"><button type="button" class="ghost" id="rpPushSettings" data-role-push>⚙ 推送设置</button><button type="button" id="rpMainPush" data-role-push>➤ 批量推送航线</button></div><p id="rpNavigationStatus" role="status" class="muted"></p></div>
+ </div><dialog id="rpPushDialog"><form id="rpPushForm" class="rp-form"><h2>确认推送导航</h2><p id="rpPushSummary"></p><ol id="rpPushNodes"></ol><label><input type="checkbox" id="rpSkipFirst">首个节点是出发地，跳过</label><label><input type="checkbox" id="rpAppend">追加到游戏内现有航点</label><p id="rpPushWarning" class="muted"></p><div><button type="button" class="ghost" data-close-dialog="rpPushDialog">取消</button><button>推送到游戏</button></div></form></dialog>
+
+ <dialog id="rpRouteDialog"><form id="rpRouteForm" class="rp-form"><h2>保存航线</h2><label>航线名称<input id="rpRouteName" required maxlength="100"></label><label>方向<input id="rpDirection" list="rpDirectionOptions" required maxlength="40"></label><datalist id="rpDirectionOptions"></datalist><label>航线分组<input id="rpRouteFolder" list="rpRouteFolders" maxlength="60" placeholder="例如：高安"></label><datalist id="rpRouteFolders"></datalist><label>单人航线<select id="rpPersonalRole"></select></label><label><input type="checkbox" id="rpMonitor" checked>自动监控入侵</label><p id="rpRouteError" class="muted"></p><div><button type="button" class="ghost" data-close-dialog="rpRouteDialog">取消</button><button>保存航线</button></div></form></dialog>
+ <dialog id="rpNodeDialog"><form id="rpNodeForm" class="rp-form" autocomplete="off"><h2>航线节点</h2><label>星系名称<span class="rp-suggest"><input id="rpSystemName" required maxlength="64" placeholder="输入星系名称，例如 jit、C-J6" role="combobox" aria-autocomplete="list" aria-controls="rpHints" aria-expanded="false"><ul id="rpHints" class="rp-hints" role="listbox" hidden></ul></span></label><input id="rpSystemId" type="hidden"><label>航点类型<select id="rpLocationType"><option value="system">星系</option><option value="station">NPC 空间站</option><option value="structure">玩家建筑</option></select></label><div id="rpLocationField" hidden><label id="rpBuildingRoleField">查询角色<select id="rpBuildingRole"></select></label><label id="rpBuildingQueryField">建筑名称<input id="rpBuildingQuery" placeholder="留空时按星系名搜索"></label><button type="button" class="ghost" id="rpFindLocations">查找地点</button><p class="muted" id="rpLocationStatus" role="status"></p><div id="rpLocationResults" style="display:grid;gap:4px;max-height:180px;overflow:auto"></div><details><summary>手动输入地点 ID</summary><label>地点 ID<input id="rpLocationId" inputmode="numeric" pattern="[0-9]+"></label></details></div><p id="rpPicked" class="muted"></p><p id="rpNodeError" class="muted"></p><div><button type="button" class="ghost" data-close-dialog="rpNodeDialog">取消</button><button>保存节点</button></div></form></dialog>
+</section>
+
+<section class="view" data-view="esi">
+ <header class="page-head"><div><div class="page-title"><h1>ESI 授权管理</h1><span class="en">ESI Connections</span></div><p class="page-desc">EVE SSO 登录、军团授权与已授权成员的游戏在线状态。</p></div></header>
+ <section class="card"><div class="login-card"><img class="avatar" id="esiAvatar" src="/assets/app-icon.png" alt=""><div><b id="identity">离线规划可用</b><p class="muted" id="esiMeta">登录后读取角色与军团快递合同</p></div><div class="page-actions"><label class="inline" hidden><input type="checkbox" id="corpAuth">军团授权</label><label class="inline" hidden title="需要在 EVE 开发者应用中启用 esi-wallet.read_character_wallet.v1"><input type="checkbox" id="walletAuth">钱包余额授权</label><button id="login" type="button">在 Chrome 登录</button><button id="logout" class="ghost" type="button" hidden>退出</button></div></div></section>
+ <section class="card online-panel"><div class="card-head"><h2>公司成员在线（已授权）</h2><span id="onlineCount" class="muted">未取得在线人数</span></div><div id="onlineMembers" class="online-members"></div><p id="onlineStatus" class="muted" role="status">正在检查授权…</p><div class="toolbar"><button id="onlineRefresh" class="ghost" type="button">刷新在线状态</button><label class="inline"><input id="onlineConsent" type="checkbox">同意向本工具中同公司的登录用户显示本角色游戏在线状态</label><button id="onlineAuthorize" hidden class="ghost" type="button">重新授权在线状态</button></div><p class="muted">批量授权会申请读取本人在线状态的权限。已有的在线分享设置会保留。</p><details><summary>为何不是公司的全部在线玩家？</summary><p>ESI 的在线接口只读取角色本人，需要 esi-location.read_online.v1。这里显示当前服务中有效会话里已授权、同意分享的同公司角色，按角色去重。军团成员追踪需要 Director 权限且不提供实时在线布尔值，不能替代完整在线名单。其他成员需在同一服务完成本人授权才能显示。服务重启或成员退出后，该会话不再显示。未授权成员状态未知，不显示为离线。</p><a href="https://developers.eveonline.com/api-explorer" target="_blank" rel="noreferrer">官方接口说明 ↗</a></details></section>
+ <section class="card"><div class="card-head"><h2>SSO 配置说明</h2></div><p class="muted">在 developers.eveonline.com 注册应用，回调 URL 为 http://127.0.0.1:8787/auth/callback；scope：esi-contracts.read_character_contracts.v1、esi-universe.read_structures.v1，读取军团再加 esi-contracts.read_corporation_contracts.v1，在线状态加 esi-location.read_online.v1，显示 ISK 余额加 esi-wallet.read_character_wallet.v1（只读本人钱包余额）。Client ID / Secret 只写在本地 .env。授权凭证按您的设置保存在本机，浏览器不接收令牌。</p></section>
+</section>
+
+<!-- ============ 设置 ============ -->
+<section class="view" data-view="settings">
+ <header class="page-head"><div><div class="page-title"><h1>设置</h1><span class="en">Settings</span></div><p class="page-desc">显示单位与数据说明。</p></div></header>
+ <section class="card"><div class="settings-list">
+  <div><div><b>金额单位</b><small>m = 百万 ISK，b = 十亿 ISK</small></div><select id="unit"><option value="auto">自动 m / b</option><option value="m">m · 百万</option><option value="b">b · 十亿</option><option value="isk">ISK 原值</option></select></div>
+  <div><div><b>本地数据</b><small>个人运输档案保存在项目 data 文件夹；锁定方案与船队状态按角色保存在本浏览器。</small></div></div>
+  <div><div><b>服务地址</b><small>仅绑定 127.0.0.1，本机使用。</small></div><span class="muted">http://127.0.0.1:8787</span></div>
+ </div></section>
+ <div class="foot"><span>星际货运 / 独立 EVE Online 工具 · 1m = 1,000,000 ISK · 1b = 1,000,000,000 ISK</span><span>舰船图像来自 EVE Online 官方图像服务 · FLY SAFE. HAUL SMART.</span></div>
+</section>
+
+<section class="view" data-view="local-check" id="localDialog"><header class="card-head"><h2>本地名单核对</h2></header>
+ <div class="local-toolbar"><label>声望来源 <select id="localRole"></select></label><button type="button" class="ghost" id="localLock" aria-pressed="false">锁定声望来源</button><button id="localPaste">粘贴并核对</button></div>
+ <div class="local-grid"><section class="card"><h3>粘贴本地成员名单</h3><p class="muted">在游戏里复制「本地」成员名单。</p><textarea id="localText" rows="13" aria-label="本地成员名单"></textarea><button class="ghost" id="localRun">核对名单</button></section>
+ <section class="card"><div class="card-head"><h3>核对结果</h3><small class="muted">仅显示负声望</small></div><div class="table-wrap"><table><thead><tr><th>角色</th><th>最低声望</th><th>标记</th><th>来源</th></tr></thead><tbody id="localRows"></tbody></table></div><p id="localStatus" role="status"></p></section></div></section><section class="view" data-view="customers" id="customerView"><header class="page-head"><div><div class="page-title"><h1>客户统计</h1><span class="en">Customer Totals</span></div><p class="page-desc">统计您已授权角色接单的快递（运输包裹），按发布角色（客户）汇总。</p></div><button id="customerRefresh" type="button">刷新统计</button></header><p id="customerStatus" role="status"></p><div id="customerPanels"></div></section><section class="view" data-view="characters" id="skillRemapView"><header class="page-head"><div><div class="page-title"><h1>角色管理</h1><span class="en">Character Management</span></div><p class="page-desc">技能训练 · 神经重映射优化</p></div></header>
+<section class="card"><div class="toolbar"><select id="skillRole" hidden aria-label="当前角色"></select><button type="button" id="skillRead">读取技能队列</button><button type="button" class="ghost" id="skillReadAll">一键读取全部</button><label>克隆状态 <select id="skillClone"><option value="1">Omega</option><option value="0.5">Alpha</option></select></label></div><div id="skillPortraits" class="skill-portraits" role="group" aria-label="选择角色"></div><p id="skillStatus" role="status"></p><p id="skillRefreshStatus" class="muted" role="status"></p></section>
+<section class="card"><h2>属性方案</h2><p class="muted">从当前克隆读取脑插。重映射在基础属性间分配 14 点，每项基础属性为 17–27 点，再叠加脑插。重映射预计耗时按长期脑插加成计算。</p><div class="table-wrap"><table><thead><tr><th>属性</th><th>当前有效属性</th><th>当前脑插加成</th><th>建议基础属性</th><th>预计有效属性</th></tr></thead><tbody id="skillAttributes"></tbody></table></div><p id="skillResult" role="status"></p></section>
+<section class="card"><h2>待训练技能</h2><div class="table-wrap"><table><thead><tr><th>技能</th><th>等级</th><th>剩余 SP</th></tr></thead><tbody id="skillQueueRows"></tbody></table></div></section></section></main>
+<div id="notice" class="notice-bar" role="status" hidden>尚未载入合同。可读取 ESI、导入数据，或试用示例。</div>
+<script type="module" src="/route-planner.mjs"></script><script type="module" src="/connections-ui.mjs"></script><script type="module" src="/shell.mjs"></script><script type="module" src="/app.mjs"></script><script type="module" src="/ui.mjs"></script><script type="module" src="/online.mjs"></script><script type="module" src="/dashboard.mjs"></script><script type="module" src="/local-check.mjs"></script><script type="module" src="/customers.mjs"></script><script type="module" src="/skills-remap.mjs"></script><dialog id="esiQuotaDialog" class="card" aria-labelledby="esiQuotaTitle">
+<div class="toolbar"><h2 id="esiQuotaTitle">ESI 额度</h2><form method="dialog"><button class="ghost">关闭</button></form></div>
+<p class="muted">数值来自最近一次 ESI 响应。额度随滚动窗口恢复。</p>
+<p id="esiQuotaStatus" role="status"></p>
+<div class="table-wrap"><table><thead><tr><th>角色</th><th>接口组</th><th>剩余</th><th>窗口上限</th><th>观测时间</th></tr></thead><tbody id="esiQuotaRows"></tbody></table></div>
+</dialog><script type="module" src="/esi-quota.mjs"></script><dialog id="pickupDialog" class="card">
+ <form id="pickupForm">
+  <h2>登记接单结果</h2>
+  <p>取消勾选没抢到的合同。已勾选的合同将按原船位进入「我的运输」，等待 ESI 对账。</p>
+  <div id="pickupRows"></div>
+  <p id="pickupNotice" role="status"></p>
+  <button type="button" class="ghost" id="pickupCancel">取消</button>
+  <button type="submit" id="pickupSubmit">登记勾选项</button>
+ </form>
+</dialog></body></html>

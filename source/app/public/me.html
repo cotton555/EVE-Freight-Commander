@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的运输 · 星际货运</title><link rel="stylesheet" href="/commander.css"><link rel="icon" href="/assets/app-icon.ico"><link rel="apple-touch-icon" href="/assets/app-icon.png"><meta name="theme-color" content="#f3f5fa"></head>
+<body data-view="me">
+<aside class="side" aria-label="主导航">
+ <a class="side-brand" href="/#dashboard"><img src="/assets/app-icon.png" alt="星际货运"><div><b>星际货运</b><small>EVE Freight Commander</small></div></a>
+ <nav class="side-nav">
+  <a href="/#dashboard" data-nav="dashboard"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>运输总览<small>Dashboard</small></span></a>
+  <a href="/#routes" data-nav="routes"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><span>路线汇总<small>Route Summary</small></span></a>
+  <a href="/#local-check" data-nav="local-check"><svg viewBox="0 0 24 24"><path d="M9 5H4v14h16V5h-5m-7 7 3 3 5-6"/></svg><span>本地名单核对<small>Local Standings</small></span></a>
+  <a href="/#planner" data-nav="planner"><svg viewBox="0 0 24 24"><path d="M5 5v14h14M7 15l5-6 4 4 4-7"/><circle cx="7" cy="15" r="1.5"/><circle cx="16" cy="13" r="1.5"/></svg><span>航线管理<small>Route Planner</small></span></a>
+  <a href="/#customers" data-nav="customers"><svg viewBox="0 0 24 24"><path d="M5 19V9m7 10V5m7 14v-7"/></svg><span>客户统计<small>Customer Totals</small></span></a>
+  <a href="/#characters" data-nav="characters"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>角色管理<small>Character Management</small></span></a>
+  <a href="/#contracts" data-nav="contracts"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg><span>合同管理<small>Contracts</small></span></a>
+  <a href="/#fleet" data-nav="fleet"><svg viewBox="0 0 24 24"><path d="M12 3.5 4 7.5v9l8 4 8-4v-9z"/><path d="m4 7.5 8 4 8-4M12 11.5v9"/></svg><span>多船装箱<small>Fleet Optimizer</small></span></a>
+  <a href="/me" data-nav="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>我的运输<small>My Deliveries</small></span></a>
+  <a href="/#esi" data-nav="esi"><svg viewBox="0 0 24 24"><path d="M12 3.5 5 6.5v5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9v-5z"/><path d="m9 12 2 2 4-4"/></svg><span>ESI 授权管理<small>ESI Connections</small></span></a>
+  <a href="/#settings" data-nav="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span>设置<small>Settings</small></span></a>
+ </nav>
+ <a class="side-user" href="/#esi" id="sideUser"><img id="sideAvatar" src="/assets/app-icon.png" alt=""><div><b id="sideName">未登录</b><small id="sideMeta">离线规划可用</small></div><span class="chev">›</span></a>
+ <div class="side-version">EVE Freight Commander v2.0</div>
+</aside>
+<main class="main"><section class="view" data-view="me">
+ <header class="page-head"><div><div class="page-title"><h1>我的运输</h1><span class="en">My Deliveries</span></div><p class="page-desc" id="meIdentity">登录后查看当前角色的运输记录。</p></div><div class="page-actions"><span class="sync-state" id="meRefresh"></span><label class="inline"><input id="meAuto" type="checkbox" class="switch">自动跟踪状态</label><button id="meDemo" class="ghost" type="button">预览示例</button><button id="meExport" class="ghost" type="button">导出运输记录</button><button id="meSync" type="button"><svg viewBox="0 0 24 24" class="i"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>刷新我的合同</button></div></header>
+ <div id="meNotice" role="status">正在读取个人记录…</div>
+ <div class="me-kpis"><div class="card kpi wallet-kpi" id="meWallet"></div><div id="meStats" class="me-stats"></div></div>
+
+ <section class="card" id="accepted-planner">
+  <div class="me-sec-head"><div><h2>已接受快递装箱 <small>运输中合同与已登记接单</small></h2><p id="acceptedInfo" class="muted" role="status"></p></div><div class="page-actions"><button id="acceptedOptimize" type="button"><svg viewBox="0 0 24 24" class="i"><path d="M7 5v14l11-7z"/></svg>开始装箱</button><details class="accepted-more"><summary>更多</summary><button id="acceptedClear" class="ghost" type="button">清除当前方案和锁定</button></details></div></div>
+  <div class="fleet-filters me-filters">
+   <div class="ff-row">
+    <label class="field">船只数量<input id="acceptedShips" type="number" min="1" max="10" value="3"></label>
+    <label class="field">每船容量 (m³)<input id="acceptedCapAll" type="number" min="0" step="0.01" value="350703"></label>
+    <div class="field">押金预算 (ISK)<span class="budget"><input id="acceptedBudgetEnabled" type="checkbox" aria-label="限制船队总押金"><input id="acceptedBudgetValue" type="text" placeholder="不限 · 例如 150b" inputmode="decimal"></span></div>
+    <label class="field">搜索强度<select id="acceptedEffort"><option value="fast">快速 · 最多 4 秒</option><option value="deep">深入 · 最多 30 秒</option><option value="deep45">深入 · 最多 45 秒</option><option value="deep60">深入 · 最多 60 秒</option><option value="deep300">长时间搜索 · 最多 5 分钟</option></select></label>
+    <label class="inline ff-switch"><input id="acceptedGroup" type="checkbox" class="switch">每船同一出发星系</label>
+   </div>
+   <details class="advanced"><summary>逐船设置 <span id="acceptedCapSummary" class="muted"></span></summary>
+    <div class="adv-body"><p class="muted">填写每艘船本次实际剩余空间（可为 0）。修改“每船容量”会把所有船统一为该值。</p><div id="acceptedCapacities" class="capacities"></div><label class="inline"><input id="acceptedExpand" type="checkbox">默认展开所有船的合同明细</label></div>
+   </details>
+  </div>
+  <div class="accepted-result">
+   <div class="plan-title me-plan-title" id="acceptedTitle">装船方案</div>
+   <section id="acceptedCompletePlans" hidden aria-label="已保存的完整装箱方案"></section>
+   <div id="acceptedPlan" class="accepted-plan"></div>
+  </div>
+  <details class="me-accepted-list"><summary>选择参与组合的合同 <span id="acceptedPickCount" class="badge">0</span></summary>
+   <div class="toolbar"><button id="acceptedClearRoute" class="ghost sm" type="button">清除星系筛选</button><button id="acceptedSelectAll" class="ghost sm" type="button">全选（当前筛选）</button><button id="acceptedSelectNone" class="ghost sm" type="button">清空</button><div class="field">出发星系<details class="route-picker"><summary><span>多选</span></summary><div id="acceptedOrigins" class="picker-options"></div></details></div><div class="field">目的星系<details class="route-picker"><summary><span>多选</span></summary><div id="acceptedDestinations" class="picker-options"></div></details></div></div>
+   <div class="table-wrap"><table class="tbl-compact"><thead><tr><th>选择</th><th>合同 / 路线</th><th>体积 m³</th><th>奖励 ISK</th></tr></thead><tbody id="acceptedRows"></tbody></table></div>
+  </details>
+  <p class="muted">按勾选的合同组合，待装合同可留到下一趟。锁定分配仍可补单，冻结整船后不会调整。虚拟包裹金额仅用于规划。</p>
+ </section>
+
+ <section class="card"><div class="card-head"><h2>我的合同档案 <small>接受后超过 1 小时标黄、超过 2 小时标红（仅运输中）</small></h2><span id="meCount" class="muted"></span></div><div class="toolbar"><label>状态<select id="meStatus"><option value="">全部状态</option><option value="in_progress">运输中</option><option value="finished">已完成</option><option value="failed">失败</option></select></label><label>搜索<input id="meSearch" placeholder="合同编号 / 发货地 / 目的地"></label></div><div class="table-wrap"><table><thead><tr><th>合同 / 状态</th><th>发货地 → 目的地</th><th>接受时间</th><th>已接受时长</th><th>完成时间</th><th>体积 m³</th><th>奖励 ISK</th><th>押金 ISK</th><th>最后核对</th></tr></thead><tbody id="meRows"></tbody></table></div><div class="pager"><span id="mePage" class="muted"></span><div class="pages"><button id="mePrev" class="ghost sm" type="button">‹ 上一页</button><button id="meNext" class="ghost sm" type="button">下一页 ›</button></div></div><p class="muted">只记录接受者为当前登录角色的快递。接口只返回最近 30 天或仍在运输中的合同；本工具从首次同步起持续留存，不在最新结果中的旧合同保留最后已知状态并标注待核对。已完成合同显示从接受到完成用了多久。</p></section>
+
+ <section class="card"><div class="card-head"><h2>每日收益 <small>北京时间 UTC+8</small></h2><span id="rangeTotal" class="muted"></span></div><div class="toolbar"><label>开始日期<input id="dateFrom" type="date"></label><label>结束日期<input id="dateTo" type="date"></label><button id="clearDates" class="ghost" type="button">全部日期</button></div><div class="table-wrap"><table><thead><tr><th>日期</th><th>接单数</th><th>完成数</th><th>完成体积 m³</th><th>已完成奖励 ISK</th><th>失败数</th><th>失败押金 ISK</th></tr></thead><tbody id="dailyRows"></tbody></table></div><p class="muted">已完成奖励按 ESI 完成日期入账；当日接单数按接受日期统计。奖励为合同毛收益，未扣燃料等成本。每 30 秒检查一次，ESI 缓存到期才拉取。</p></section>
+ <div class="foot"><span>个人档案仅当前登录角色可查看 · 本机数据请随项目 data 文件夹一起备份</span><span>舰船图像来自 EVE Online 官方图像服务</span></div>
+</section></main>
+<script type="module" src="/shell.mjs"></script><script type="module" src="/me.mjs"></script><script type="module" src="/ui.mjs"></script><template id="pickupPanelTemplate">
+ <details id="pickupPanel" class="card" open>
+  <summary>接单对账 <span id="pickupCount"></span></summary>
+  <p id="pickupStatus" role="status"></p>
+  <div id="pickupEntries"></div>
+ </details>
+</template></body></html>

@@ -1,0 +1,5 @@
+EVE-Freight-Data/
+.env
+*.log
+__pycache__/
+*.bak

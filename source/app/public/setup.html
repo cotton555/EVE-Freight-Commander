@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>首次设置 · 星际货运</title><link rel="stylesheet" href="/commander.css"><link rel="icon" href="/assets/app-icon.ico"><meta name="theme-color" content="#f3f5fa"></head>
+<body class="setup-page">
+<main class="main setup-main">
+ <section class="card setup-card">
+  <div class="setup-brand"><img src="/assets/app-icon.png" alt=""><div><h1>星际货运 · 首次设置</h1><p>EVE Freight Commander</p></div></div>
+  <p>本程序通过 EVE 官方 SSO 读取<b>您自己</b>的合同与角色数据。每位用户需要注册一个免费的 EVE 开发者应用，并把它的 Client ID 填在下面。所有数据只保存在本机程序文件夹里。</p>
+  <ol class="setup-steps">
+   <li>打开 <a href="https://developers.eveonline.com/applications" target="_blank" rel="noopener">developers.eveonline.com/applications</a>，用您的 EVE 账号登录，点击 <b>Create New Application</b>。</li>
+   <li>名称、说明随意填写；<b>Connection Type</b> 选 <b>Authentication &amp; API Access</b>。</li>
+   <li><b>Permissions</b>：点击全选（Select All），或至少勾选合同、建筑、钱包、技能、位置、联系人、UI 航点相关权限。</li>
+   <li><b>Callback URL</b> 填写：<code id="callback">http://127.0.0.1:8787/auth/callback</code></li>
+   <li>创建后复制页面上的 <b>Client ID</b> 粘贴到下面。Secret Key 可以不填（程序使用 PKCE 登录）。</li>
+  </ol>
+  <form id="setupForm" class="setup-form">
+   <label>Client ID<input id="clientId" required autocomplete="off" spellcheck="false" placeholder="32 位十六进制，例如 0123456789abcdef0123456789abcdef"></label>
+   <label>Secret Key（可选）<input id="clientSecret" type="password" autocomplete="off" spellcheck="false" placeholder="留空即可"></label>
+   <button type="submit">保存并开始使用</button>
+   <p id="setupMessage" class="muted" role="status"></p>
+  </form>
+  <p class="muted">设置保存在程序文件夹的 <code>EVE-Freight-Data\.env</code>。以后要更换，删除该文件后重新打开程序即可。</p>
+ </section>
+</main>
+<script type="module" src="/setup.mjs"></script>
+</body></html>

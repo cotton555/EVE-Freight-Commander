@@ -1,0 +1,9 @@
+{
+  "name": "eve-freight-commander",
+  "productName": "EVE Freight Commander",
+  "version": "2.0.0",
+  "description": "星际货运 · EVE Freight Commander 便携版",
+  "author": "EVE Freight Commander",
+  "main": "main.js",
+  "private": true
+}

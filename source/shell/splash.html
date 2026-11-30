@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>星际货运</title><style>
+html,body{margin:0;height:100%;background:#f3f5fa;font:14px -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#18202f}
+.box{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+img{width:84px;height:84px;border-radius:18px;box-shadow:0 6px 18px rgba(20,32,60,.18)}
+b{font-size:20px}.muted{color:#7a8396;font-size:12.5px;max-width:520px;text-align:center;line-height:1.6}
+.bar{width:220px;height:4px;border-radius:4px;background:#e2e7f0;overflow:hidden}.bar i{display:block;width:40%;height:100%;background:#2563eb;animation:m 1.2s infinite ease-in-out}
+@keyframes m{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+</style></head><body><div class="box"><img id="logo" alt=""><b>星际货运 · EVE Freight Commander</b><div class="bar"><i></i></div><div class="muted" id="msg">正在启动本机服务…</div></div>
+<script>const q=new URLSearchParams(location.search);document.getElementById('logo').src=q.get('icon')||'';if(q.get('msg'))document.getElementById('msg').textContent=q.get('msg');</script></body></html>
